@@ -2,6 +2,6 @@
 ID,int64,0,0.0,25
 wiek,int64,0,0.0,23
 miasto,str,0,0.0,4
-dochod,str,0,0.0,23
+dochod,float64,1,4.0,22
 ocena,float64,0,0.0,14
 liczba_zakupow,float64,0,0.0,9

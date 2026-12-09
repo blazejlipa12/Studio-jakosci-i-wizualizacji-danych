@@ -1,26 +1,27 @@
-# Studio jakości danych – Laboratorium 6
+# Studio jakości i wizualizacji danych – Laboratoria 6–7
 
-## Cel
-Program w Pythonie wykorzystujący Pandas do wczytywania plików CSV, profilowania,
-wykrywania problemów jakości danych oraz wykonywania kontrolowanych operacji
-czyszczenia. Program przechowuje kopię danych surowych, dzięki czemu można
-przywrócić stan początkowy bez ponownego uruchamiania aplikacji.
+## Cel projektu
+Aplikacja konsolowa w Pythonie wykorzystująca Pandas, Matplotlib i Seaborn. Umożliwia
+wczytywanie plików CSV, profilowanie i czyszczenie danych, zapisywanie historii zmian
+oraz tworzenie wykresów dla danych surowych i aktualnych.
 
 ## Wymagania
 - Python 3.10 lub nowszy
-- pandas
+- Pandas
+- Matplotlib
+- Seaborn
 
 ## Instalacja
 ```bash
 python -m venv .venv
 ```
 
-Windows:
+Windows PowerShell:
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Instalacja biblioteki:
+Instalacja bibliotek:
 ```bash
 pip install -r requirements.txt
 ```
@@ -29,49 +30,58 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
-Po uruchomieniu podaj ścieżkę do pliku CSV. Program próbuje wykryć separator
-(przecinek lub średnik) i obsługuje kodowanie UTF-8 oraz Windows-1250.
+Po uruchomieniu podaj ścieżkę do pliku CSV. Program wykrywa separator (przecinek lub
+średnik) i próbuje kodowania UTF-8 oraz Windows-1250.
 
-## Funkcje
-1. Podgląd danych.
-2. Profil kolumn: typ danych, liczba i procent braków oraz liczba unikalnych wartości.
-3. Statystyki opisowe, liczba wierszy, kolumn i pełnych duplikatów.
-4. Usuwanie pełnych duplikatów.
-5. Obsługa braków: usuwanie wierszy lub imputacja medianą / najczęstszą wartością.
-6. Zamiana nienumerycznych wartości w wybranej kolumnie na braki.
-7. Kontrola zakresu wartości; wykrywanie nie usuwa danych automatycznie.
-8. Wykrywanie wartości odstających metodą IQR (domyślnie współczynnik 1.5).
-9. Opcjonalne usuwanie wartości poza zakresem i outlierów po potwierdzeniu.
-10. Reset do danych surowych.
-11. Eksport raportów i oczyszczonych danych.
+## Funkcje Laboratorium 6
+- podgląd danych i profil kolumn,
+- statystyki opisowe, braki, unikalne wartości i pełne duplikaty,
+- usuwanie pełnych duplikatów,
+- usuwanie wierszy z brakami lub imputacja medianą / najczęstszą wartością,
+- zamiana błędnych wartości w wybranej kolumnie na braki,
+- sprawdzanie i opcjonalne usuwanie wartości poza zakresem,
+- wykrywanie i opcjonalne usuwanie outlierów metodą IQR,
+- reset do danych surowych,
+- eksport cleaned.csv i raportów before/after.
+
+## Funkcje Laboratorium 7
+W menu wybierz opcję `12. Utwórz wykres / analizę korelacji`. Najpierw wskaż,
+czy wykres ma powstać dla danych surowych (przed czyszczeniem), czy aktualnych
+(po dotychczasowych operacjach). Następnie wybierz:
+1. Histogram – rozkład jednej kolumny liczbowej.
+2. Wykres punktowy – zależność dwóch kolumn liczbowych.
+3. Wykres pudełkowy – mediana, kwartyle i potencjalne wartości odstające.
+4. Wykres słupkowy – średnia wartości liczbowej w grupach kategorii.
+5. Macierz korelacji Pearsona – siła i kierunek liniowej zależności między kolumnami liczbowymi.
+
+Wykres jest wyświetlany w oknie Matplotlib i zapisywany jako PNG w folderze
+`wykresy_lab7`. Program sprawdza, czy wybrane kolumny istnieją i zawierają dane
+odpowiedniego typu. Wykresy liczbowe nie są tworzone dla kolumn pustych lub stałych.
+
+## Interpretacja korelacji
+Współczynnik korelacji Pearsona mieści się w przedziale od -1 do 1. Wartość dodatnia
+wskazuje na dodatnią zależność liniową, ujemna na ujemną, a wartość bliska zeru na
+brak wyraźnej zależności liniowej. Korelacja nie dowodzi związku przyczynowo-skutkowego.
 
 ## Pliki wynikowe
-Po wybraniu opcji zapisu program tworzy folder `wyniki` zawierający:
-- `cleaned.csv` – aktualny zbiór danych,
-- `profil_przed.csv` – profil danych przed czyszczeniem,
-- `profil_po.csv` – profil danych po czyszczeniu,
-- `raport_zmian.csv` – dziennik operacji z liczbą zmian i parametrami,
-- `raport_podsumowujacy.txt` – raport tekstowy before/after.
+Folder `wyniki` (po użyciu opcji zapisu):
+- `cleaned.csv` – aktualne dane,
+- `profil_przed.csv` i `profil_po.csv` – profile przed i po,
+- `raport_zmian.csv` – historia operacji,
+- `raport_podsumowujacy.txt` – raport tekstowy.
 
-## Zasady działania
-- Dane surowe są przechowywane oddzielnie i nie są modyfikowane.
-- Operacje wykonywane są na kopii danych.
-- Kontrola zakresu i wykrywanie outlierów nie zmieniają danych.
-- Usuwanie wartości poza zakresem i outlierów wymaga potwierdzenia.
-- Reguła IQR: wartości poniżej Q1 - 1.5 × IQR lub powyżej Q3 + 1.5 × IQR
-  są oznaczane jako odstające.
-- Imputacja: mediana dla kolumn liczbowych, najczęstsza wartość dla pozostałych.
+Folder `wykresy_lab7` (po utworzeniu wykresów): pliki PNG z wykresami.
 
-## Ograniczenia
-- Imputacja kolumn tekstowych nie uzupełni kolumny, w której wszystkie wartości są puste.
-- Program jest wersją konsolową dla Laboratorium 6; GUI i wykresy będą rozwijane
-  w kolejnych laboratoriach.
-- Konwersja błędnych wartości do braków dotyczy wskazanej kolumny i zakłada,
-  że powinna ona zawierać dane liczbowe.
+## Znane ograniczenia
+- Jest to wersja konsolowa; GUI Tkinter i osadzenie wykresu w oknie aplikacji są
+  przewidziane na kolejne laboratoria.
+- Wykres słupkowy przedstawia średnią wartości liczbowej w poszczególnych kategoriach.
+- Macierz korelacji obejmuje kolumny liczbowe i wykorzystuje współczynnik Pearsona.
+- Korelacja nie oznacza przyczynowości.
 
-## Biblioteki i narzędzia
-- Python
-- Pandas
-- Git
-- ChatGPT – pomoc w opracowaniu struktury i implementacji kodu; kod należy
-  samodzielnie przeanalizować i przetestować.
+## Biblioteki i źródła
+- Pandas: https://pandas.pydata.org/docs/
+- Matplotlib: https://matplotlib.org/stable/
+- Seaborn: https://seaborn.pydata.org/tutorial.html
+- ChatGPT – pomoc w opracowaniu i rozszerzeniu kodu; autor powinien rozumieć i samodzielnie
+  zweryfikować działanie wykorzystanych fragmentów.

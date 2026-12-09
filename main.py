@@ -7,6 +7,15 @@ from typing import Any
 
 import pandas as pd
 
+from visualizations import (
+    barplot_figure,
+    boxplot_figure,
+    correlation_figure,
+    histogram_figure,
+    scatter_figure,
+    show_and_save_figure,
+)
+
 
 @dataclass
 class DataSession:
@@ -349,6 +358,104 @@ def choose_column(session: DataSession) -> str | None:
     return selected
 
 
+def choose_dataset(session: DataSession) -> tuple[pd.DataFrame, str] | None:
+    print("\nWybierz dane do wizualizacji:")
+    print("1. Dane surowe (przed czyszczeniem)")
+    print("2. Dane aktualne (po dotychczasowych operacjach)")
+    choice = input("Wybierz zestaw: ").strip()
+    if choice == "1":
+        return session.raw.copy(deep=True), "przed czyszczeniem"
+    if choice == "2":
+        return session.current.copy(deep=True), "po czyszczeniu"
+    print("Nieprawidłowy wybór zestawu danych.")
+    return None
+
+
+def show_visualizations_menu(session: DataSession) -> None:
+    selected_data = choose_dataset(session)
+    if selected_data is None:
+        return
+
+    data, data_label = selected_data
+    print("\n--- WIZUALIZACJE LAB 7 ---")
+    print("1. Histogram")
+    print("2. Wykres punktowy")
+    print("3. Wykres pudełkowy")
+    print("4. Wykres słupkowy (średnia w grupach)")
+    print("5. Macierz korelacji")
+    chart_choice = input("Wybierz rodzaj wykresu: ").strip()
+
+    try:
+        if chart_choice == "1":
+            column = choose_column_for_chart(data, "Podaj kolumnę liczbową: ")
+            if column is None:
+                return
+            figure = histogram_figure(data, column, data_label)
+            file_name = f"histogram_{column}_{'przed' if data_label.startswith('przed') else 'po'}.png"
+
+        elif chart_choice == "2":
+            x_column = choose_column_for_chart(data, "Podaj kolumnę liczbową dla osi X: ")
+            y_column = choose_column_for_chart(data, "Podaj kolumnę liczbową dla osi Y: ")
+            if x_column is None or y_column is None:
+                return
+            figure = scatter_figure(data, x_column, y_column, data_label)
+            file_name = f"scatter_{x_column}_{y_column}.png"
+
+        elif chart_choice == "3":
+            column = choose_column_for_chart(data, "Podaj kolumnę liczbową: ")
+            if column is None:
+                return
+            figure = boxplot_figure(data, column, data_label)
+            file_name = f"boxplot_{column}.png"
+
+        elif chart_choice == "4":
+            print("Dostępne kolumny kategorii:")
+            for name in data.columns:
+                print(f"- {name}")
+            category = input("Podaj kolumnę kategorii: ").strip()
+            if category not in data.columns:
+                print("Nie znaleziono takiej kolumny.")
+                return
+            value = choose_column_for_chart(data, "Podaj kolumnę liczbową: ")
+            if value is None:
+                return
+            figure = barplot_figure(data, category, value, data_label)
+            file_name = f"barplot_{category}_{value}.png"
+
+        elif chart_choice == "5":
+            figure = correlation_figure(data, data_label)
+            file_name = f"korelacja_{'przed' if data_label.startswith('przed') else 'po'}.png"
+
+        else:
+            print("Nieprawidłowy rodzaj wykresu.")
+            return
+
+        saved_path = show_and_save_figure(figure, file_name)
+        print(f"Wykres zapisano w pliku: {saved_path.resolve()}")
+
+    except (ValueError, KeyError, TypeError) as error:
+        print(f"Nie można utworzyć wykresu: {error}")
+
+
+def choose_column_for_chart(data: pd.DataFrame, prompt: str) -> str | None:
+    numeric_columns = [
+        column for column in data.columns
+        if pd.api.types.is_numeric_dtype(pd.to_numeric(data[column], errors="coerce"))
+        and pd.to_numeric(data[column], errors="coerce").nunique(dropna=True) > 1
+    ]
+    if not numeric_columns:
+        print("Brak kolumn liczbowych odpowiednich do tego wykresu.")
+        return None
+    print("Dostępne kolumny liczbowe:")
+    for column in numeric_columns:
+        print(f"- {column}")
+    selected = input(prompt).strip()
+    if selected not in numeric_columns:
+        print("Wybrana kolumna nie jest odpowiednią kolumną liczbową.")
+        return None
+    return selected
+
+
 def run_menu(session: DataSession) -> None:
     while True:
         print(
@@ -364,6 +471,7 @@ def run_menu(session: DataSession) -> None:
             "9. Usuń wartości odstające metodą IQR\n"
             "10. Przywróć dane surowe\n"
             "11. Zapisz raporty i cleaned.csv\n"
+            "12. Utwórz wykres / analizę korelacji (Lab 7)\n"
             "0. Zakończ program"
         )
 
@@ -450,6 +558,9 @@ def run_menu(session: DataSession) -> None:
                 session.save_results(output)
                 print(f"Zapisano wyniki w folderze: {output.resolve()}")
 
+            elif choice == "12":
+                show_visualizations_menu(session)
+
             elif choice == "0":
                 print("Koniec programu.")
                 break
@@ -464,7 +575,7 @@ def run_menu(session: DataSession) -> None:
 
 
 def main() -> None:
-    print("STUDIO JAKOŚCI DANYCH – LABORATORIUM 6")
+    print("STUDIO JAKOŚCI I WIZUALIZACJI DANYCH – LABORATORIA 6–7")
     file_name = input("Podaj ścieżkę do pliku CSV: ").strip().strip('"')
 
     try:
