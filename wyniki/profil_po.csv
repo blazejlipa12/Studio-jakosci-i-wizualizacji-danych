@@ -1,0 +1,7 @@
+﻿,typ_danych,braki_liczba,braki_procent,wartosci_unikalne
+ID,int64,0,0.0,25
+wiek,int64,0,0.0,23
+miasto,str,0,0.0,4
+dochod,str,0,0.0,23
+ocena,float64,0,0.0,14
+liczba_zakupow,float64,0,0.0,9

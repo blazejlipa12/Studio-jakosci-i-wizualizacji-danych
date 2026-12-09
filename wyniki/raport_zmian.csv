@@ -1,0 +1,4 @@
+﻿czas,operacja,liczba_dotknietych_rekordow,wiersze_przed,wiersze_po,szczegoly
+2026-12-09T11:18:41,Usuwanie pełnych duplikatów,1,26,25,"Usunięto wyłącznie identyczne, pełne wiersze."
+2026-12-09T11:18:52,Obsługa braków danych,4,25,25,Uzupełniono braki medianą w kolumnach liczbowych i najczęstszą wartością w pozostałych kolumnach. Liczba dotkniętych komórek: 4.
+2026-12-09T11:19:03,Obsługa błędnych wartości,0,25,25,Kolumna: ID. Niepoprawne wartości tekstowe zamieniono na braki.
