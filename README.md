@@ -1,4 +1,4 @@
-# Studio jakości i wizualizacji danych – Laboratoria 6–7
+# Studio jakości i wizualizacji danych – Laboratoria 6–9
 
 ## Cel projektu
 Aplikacja konsolowa w Pythonie wykorzystująca Pandas, Matplotlib i Seaborn. Umożliwia
