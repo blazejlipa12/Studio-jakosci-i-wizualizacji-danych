@@ -1,53 +1,64 @@
 RAPORT JAKOŚCI I CZYSZCZENIA DANYCH
 =============================================
-Plik źródłowy: C:\Users\Lenovo\Desktop\Programowanie 5 zad 2\Studio-jakosci-i-wizualizacji-danych\test_dane_lab6.csv
-Data raportu: 2026-12-09 11:35:46
+Plik źródłowy: C:\Users\Lenovo\Desktop\Programowanie 5 zad 2\Studio-jakosci-i-wizualizacji-danych\housing.csv
+Data raportu: 2026-12-13 13:07:39
 
 DANE PRZED CZYSZCZENIEM
-Liczba wierszy: 26
-Liczba kolumn: 6
-Pełne duplikaty: 1
-Liczba brakujących komórek: 4
+Liczba wierszy: 20640
+Liczba kolumn: 10
+Pełne duplikaty: 0
+Liczba brakujących komórek: 207
 
 PROFIL PRZED CZYSZCZENIEM
-               typ_danych  braki_liczba  braki_procent  wartosci_unikalne
-ID                  int64             0           0.00                 25
-wiek                int64             0           0.00                 23
-miasto                str             1           3.85                  4
-dochod                str             1           3.85                 23
-ocena             float64             1           3.85                 13
-liczba_zakupow    float64             1           3.85                  9
+                   typ_danych  braki_liczba  braki_procent  wartosci_unikalne
+longitude             float64             0            0.0                844
+latitude              float64             0            0.0                862
+housing_median_age    float64             0            0.0                 52
+total_rooms           float64             0            0.0               5926
+total_bedrooms        float64           207            1.0               1923
+population            float64             0            0.0               3888
+households            float64             0            0.0               1815
+median_income         float64             0            0.0              12928
+median_house_value    float64             0            0.0               3842
+ocean_proximity           str             0            0.0                  5
 
 DANE PO CZYSZCZENIU
-Liczba wierszy: 25
-Liczba kolumn: 6
+Liczba wierszy: 20433
+Liczba kolumn: 10
 Pełne duplikaty: 0
-Liczba brakujących komórek: 1
+Liczba brakujących komórek: 0
 
 STATYSTYKI OPISOWE PO CZYSZCZENIU
-               ID        wiek miasto         dochod      ocena  liczba_zakupow
-count   25.000000   25.000000     25      24.000000  25.000000       25.000000
-unique        NaN         NaN      4            NaN        NaN             NaN
-top           NaN         NaN  Opole            NaN        NaN             NaN
-freq          NaN         NaN      8            NaN        NaN             NaN
-mean    13.000000   39.400000    NaN   46835.375000   4.134000        8.720000
-std      7.359801   24.217762    NaN  203024.427323   0.709566       19.093018
-min      1.000000   23.000000    NaN    4200.000000   1.000000        2.000000
-25%      7.000000   29.000000    NaN    4912.500000   4.000000        4.000000
-50%     13.000000   34.000000    NaN    5350.000000   4.250000        5.000000
-75%     19.000000   41.000000    NaN    5950.000000   4.500000        6.000000
-max     25.000000  150.000000    NaN  999999.000000   4.800000      100.000000
+           longitude      latitude  housing_median_age   total_rooms  total_bedrooms    population    households  median_income  median_house_value ocean_proximity
+count   20433.000000  20433.000000        20433.000000  20433.000000    20433.000000  20433.000000  20433.000000   20433.000000        20433.000000           20433
+unique           NaN           NaN                 NaN           NaN             NaN           NaN           NaN            NaN                 NaN               5
+top              NaN           NaN                 NaN           NaN             NaN           NaN           NaN            NaN                 NaN       <1H OCEAN
+freq             NaN           NaN                 NaN           NaN             NaN           NaN           NaN            NaN                 NaN            9034
+mean     -119.570689     35.633221           28.633094   2636.504233      537.870553   1424.946949    499.433465       3.871162       206864.413155             NaN
+std         2.003578      2.136348           12.591805   2185.269567      421.385070   1133.208490    382.299226       1.899291       115435.667099             NaN
+min      -124.350000     32.540000            1.000000      2.000000        1.000000      3.000000      1.000000       0.499900        14999.000000             NaN
+25%      -121.800000     33.930000           18.000000   1450.000000      296.000000    787.000000    280.000000       2.563700       119500.000000             NaN
+50%      -118.490000     34.260000           29.000000   2127.000000      435.000000   1166.000000    409.000000       3.536500       179700.000000             NaN
+75%      -118.010000     37.720000           37.000000   3143.000000      647.000000   1722.000000    604.000000       4.744000       264700.000000             NaN
+max      -114.310000     41.950000           52.000000  39320.000000     6445.000000  35682.000000   6082.000000      15.000100       500001.000000             NaN
 
 PROFIL PO CZYSZCZENIU
-               typ_danych  braki_liczba  braki_procent  wartosci_unikalne
-ID                  int64             0            0.0                 25
-wiek                int64             0            0.0                 23
-miasto                str             0            0.0                  4
-dochod            float64             1            4.0                 22
-ocena             float64             0            0.0                 14
-liczba_zakupow    float64             0            0.0                  9
+                   typ_danych  braki_liczba  braki_procent  wartosci_unikalne
+longitude             float64             0            0.0                844
+latitude              float64             0            0.0                861
+housing_median_age    float64             0            0.0                 52
+total_rooms           float64             0            0.0               5911
+total_bedrooms        float64             0            0.0               1923
+population            float64             0            0.0               3879
+households            float64             0            0.0               1809
+median_income         float64             0            0.0              12825
+median_house_value    float64             0            0.0               3833
+ocean_proximity           str             0            0.0                  5
 
 HISTORIA OPERACJI
-1. 2026-12-09T11:34:57 | Usuwanie pełnych duplikatów | dotknięte: 1 | wiersze: 26 -> 25 | Usunięto wyłącznie identyczne, pełne wiersze.
-2. 2026-12-09T11:35:02 | Obsługa braków danych | dotknięte: 4 | wiersze: 25 -> 25 | Uzupełniono braki medianą w kolumnach liczbowych i najczęstszą wartością w pozostałych kolumnach. Liczba dotkniętych komórek: 4.
-3. 2026-12-09T11:35:10 | Obsługa błędnych wartości | dotknięte: 1 | wiersze: 25 -> 25 | Kolumna: dochod. Niepoprawne wartości tekstowe zamieniono na braki.
+1. 2026-12-13T13:07:03 | Usuwanie pełnych duplikatów | dotknięte: 0 | wiersze: 20640 -> 20640 | Usunięto wyłącznie identyczne, pełne wiersze.
+2. 2026-12-13T13:07:04 | Obsługa braków danych | dotknięte: 207 | wiersze: 20640 -> 20433 | Usunięto wiersze zawierające co najmniej jedną brakującą wartość.
+3. 2026-12-13T13:07:05 | Obsługa braków danych | dotknięte: 0 | wiersze: 20433 -> 20433 | Uzupełniono braki medianą w kolumnach liczbowych i najczęstszą wartością w pozostałych kolumnach. Liczba dotkniętych komórek: 0.
+4. 2026-12-13T13:07:11 | Obsługa błędnych wartości | dotknięte: 0 | wiersze: 20433 -> 20433 | Kolumna: longitude. Niepoprawne wartości tekstowe zamieniono na braki.
+5. 2026-12-13T13:07:13 | Wykrywanie | dotknięte: 20433 | wiersze: 20433 -> 20433 | longitude: Zakres 0.0–100.0; bez usuwania
+6. 2026-12-13T13:07:20 | Wykrywanie | dotknięte: 0 | wiersze: 20433 -> 20433 | longitude: IQR × 1.5; bez usuwania

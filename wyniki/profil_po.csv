@@ -1,7 +1,11 @@
 ﻿,typ_danych,braki_liczba,braki_procent,wartosci_unikalne
-ID,int64,0,0.0,25
-wiek,int64,0,0.0,23
-miasto,str,0,0.0,4
-dochod,float64,1,4.0,22
-ocena,float64,0,0.0,14
-liczba_zakupow,float64,0,0.0,9
+longitude,float64,0,0.0,844
+latitude,float64,0,0.0,861
+housing_median_age,float64,0,0.0,52
+total_rooms,float64,0,0.0,5911
+total_bedrooms,float64,0,0.0,1923
+population,float64,0,0.0,3879
+households,float64,0,0.0,1809
+median_income,float64,0,0.0,12825
+median_house_value,float64,0,0.0,3833
+ocean_proximity,str,0,0.0,5

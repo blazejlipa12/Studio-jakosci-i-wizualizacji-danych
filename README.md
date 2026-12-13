@@ -83,5 +83,12 @@ Folder `wykresy_lab7` (po utworzeniu wykresów): pliki PNG z wykresami.
 - Pandas: https://pandas.pydata.org/docs/
 - Matplotlib: https://matplotlib.org/stable/
 - Seaborn: https://seaborn.pydata.org/tutorial.html
-- ChatGPT – pomoc w opracowaniu i rozszerzeniu kodu; autor powinien rozumieć i samodzielnie
-  zweryfikować działanie wykorzystanych fragmentów.
+- ChatGPT – pomoc przy opracowaniu kodu oraz dokumentacji
+
+## Lab 9 – GUI i eksport
+
+Uruchom `python gui.py`. Wczytaj CSV, wybierz kolumny w zakładce Wybór parametrów, a następnie wygeneruj wykres w zakładce Wykresy. W zakładce Czyszczenie i eksport można wykonać operacje na aktualnych danych, sprawdzić zakres i IQR, przywrócić dane surowe i zapisać CSV oraz raporty. Wykresy można zapisać do PNG, PDF lub SVG. Wykryte outliery są usuwane wyłącznie po potwierdzeniu.
+
+Testy: `python -m unittest test_lab9 -v`.
+
+Ograniczenia: podgląd obejmuje 100 rekordów; wersja GUI była sprawdzana w środowisku Linux z wirtualnym ekranem, nie na Windows. Imputacja pozostawia braki w kolumnach bez żadnej dostępnej wartości. Publiczny California Housing nie zastępuje zmodyfikowanego zbioru prowadzącej. Wpisz autorów projektu przed oddaniem.

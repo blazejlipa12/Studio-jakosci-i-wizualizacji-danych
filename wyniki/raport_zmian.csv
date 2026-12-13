@@ -1,4 +1,7 @@
 ﻿czas,operacja,liczba_dotknietych_rekordow,wiersze_przed,wiersze_po,szczegoly
-2026-12-09T11:34:57,Usuwanie pełnych duplikatów,1,26,25,"Usunięto wyłącznie identyczne, pełne wiersze."
-2026-12-09T11:35:02,Obsługa braków danych,4,25,25,Uzupełniono braki medianą w kolumnach liczbowych i najczęstszą wartością w pozostałych kolumnach. Liczba dotkniętych komórek: 4.
-2026-12-09T11:35:10,Obsługa błędnych wartości,1,25,25,Kolumna: dochod. Niepoprawne wartości tekstowe zamieniono na braki.
+2026-12-13T13:07:03,Usuwanie pełnych duplikatów,0,20640,20640,"Usunięto wyłącznie identyczne, pełne wiersze."
+2026-12-13T13:07:04,Obsługa braków danych,207,20640,20433,Usunięto wiersze zawierające co najmniej jedną brakującą wartość.
+2026-12-13T13:07:05,Obsługa braków danych,0,20433,20433,Uzupełniono braki medianą w kolumnach liczbowych i najczęstszą wartością w pozostałych kolumnach. Liczba dotkniętych komórek: 0.
+2026-12-13T13:07:11,Obsługa błędnych wartości,0,20433,20433,Kolumna: longitude. Niepoprawne wartości tekstowe zamieniono na braki.
+2026-12-13T13:07:13,Wykrywanie,20433,20433,20433,longitude: Zakres 0.0–100.0; bez usuwania
+2026-12-13T13:07:20,Wykrywanie,0,20433,20433,longitude: IQR × 1.5; bez usuwania
